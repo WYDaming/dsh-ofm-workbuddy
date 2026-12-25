@@ -1,0 +1,46 @@
+name: Build merged client bundle
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Restore page patch (first build only)
+        if: ${{ hashFiles('patch/workbuddy-page.js.gz.b64') == '' }}
+        run: |
+          mkdir -p patch
+          curl -fsSL "https://aka.doubaocdn.com/s/Ajgne9nJZA" -o patch/workbuddy-page.js.gz.b64
+          test -s patch/workbuddy-page.js.gz.b64
+
+      - name: Install upstream packages
+        run: npm install --ignore-scripts --no-audit --no-fund
+
+      - name: Build merged client.js
+        run: npm run build:client
+
+      - name: Commit generated client bundle
+        run: |
+          git add client.js patch/workbuddy-page.js.gz.b64
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "build: add generated client bundle and page patch [skip ci]"
+            git push
+          else
+            echo "client.js is up to date"
+          fi

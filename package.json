@@ -1,0 +1,51 @@
+{
+  "name": "dsh-ofm-workbuddy",
+  "version": "1.0.0",
+  "description": "Our Free Model × WorkBuddy 融合插件：在 OFM 的模型网关、渠道与模型选择器之外，统一提供 WorkBuddy（国际版 / 国内版）的账号、额度、模型开关与每日签到。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "scripts",
+    "patch",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "scripts": {
+    "build:client": "node scripts/build-client.mjs",
+    "postinstall": "node scripts/build-client.mjs",
+    "install:profile": "node scripts/install-profile.mjs"
+  },
+  "dependencies": {
+    "@ebony-vinyl/dsh-our-free-model": "3.1.5",
+    "@sixzjd/dsh-workbuddy-connect": "0.3.21"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "our-free-model",
+    "workbuddy",
+    "model-gateway"
+  ],
+  "license": "MIT"
+}

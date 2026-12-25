@@ -1,0 +1,9 @@
+# OFM × WorkBuddy 融合插件：一个 bundle 同时挂载宿主与浏览器半身。
+- insert:
+    - id: our-free-model-workbuddy
+      name: 'dsh-ofm-workbuddy'
+      config:
+        # 融合包由本插件维护，禁止 OFM 原自更新器改写依赖与融合目录。
+        distribution: managed
+        nativeCandidate: auto
+        workbuddy: {}
