@@ -20,13 +20,6 @@ jobs:
         with:
           node-version: 22
 
-      - name: Restore page patch (first build only)
-        if: ${{ hashFiles('patch/workbuddy-page.js.gz.b64') == '' }}
-        run: |
-          mkdir -p patch
-          curl -fsSL "https://aka.doubaocdn.com/s/Ajgne9nJZA" -o patch/workbuddy-page.js.gz.b64
-          test -s patch/workbuddy-page.js.gz.b64
-
       - name: Install upstream packages
         run: npm install --ignore-scripts --no-audit --no-fund
 
@@ -35,11 +28,11 @@ jobs:
 
       - name: Commit generated client bundle
         run: |
-          git add client.js patch/workbuddy-page.js.gz.b64
+          git add client.js
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "build: add generated client bundle and page patch [skip ci]"
+            git commit -m "build: refresh OFM × WorkBuddy client bundle [skip ci]"
             git push
           else
             echo "client.js is up to date"
