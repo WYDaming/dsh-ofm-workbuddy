@@ -3,6 +3,9 @@
  *   OFM client.js (from the installed @ebony-vinyl/dsh-our-free-model package)
  *   + the WorkBuddy page/tab patch stored in patch/workbuddy-page.js.gz.b64
  *   + module id rewritten to this package's name.
+ *
+ * Run by `npm install` (postinstall) and by the GitHub workflow. The generated
+ * client.js is committed so users installing the repository do not need a build.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -42,11 +45,13 @@ if (source.includes(MARK_BEGIN)) {
   const registrationAnchor = '    // ── registration ──────────────────────────────────────────────────────────'
   replaceOnce(registrationAnchor, `${MARK_BEGIN}\n${snippet}\n    ${MARK_END}\n\n${registrationAnchor}`, 'insert page')
 
-  replaceOnce(
-    "const TABS = ['free', 'eac', 'channels', 'aggregate', 'workspace', 'extensions', 'saver', 'routing', 'ledger', 'logs', 'gateway', 'upgrade', 'picks']",
-    "const TABS = ['free', 'eac', 'channels', 'aggregate', 'workspace', 'extensions', 'saver', 'routing', 'ledger', 'logs', 'gateway', 'upgrade', 'picks', 'workbuddy']",
-    'TABS',
-  )
+  // Append 'workbuddy' to the TABS array whatever upstream pages it currently lists.
+  const tabsMatch = source.match(/const TABS = \[[^\]]*\]/)
+  if (!tabsMatch) throw new Error('anchor failed for TABS: const TABS = [...] not found')
+  const tabsDeclaration = tabsMatch[0]
+  if (tabsDeclaration.includes("'workbuddy'")) throw new Error('anchor failed for TABS: workbuddy already listed')
+  const tabsPatched = tabsDeclaration.replace(/\]$/, ", 'workbuddy']")
+  replaceOnce(tabsDeclaration, tabsPatched, 'TABS')
 
   replaceOnce(
     "        ['picks', t('nav.tab.picks'), null],\n",
@@ -78,9 +83,12 @@ if (source.includes(MARK_BEGIN)) {
     'group handlers',
   )
 
+  // The page switch moved to a ternary chain: prepend the workbuddy branch
+  // before whatever page condition upstream starts that chain with.
+  const pageSwitchAnchor = "      const page = tab === 'guide' ? h(GuidePage, { t, data, go: jumpTo, goStudio })"
   replaceOnce(
-    "      const page = tab === 'workspace'\n        ? h(WorkspacePage, { t, summary, section: workspaceSection, onSelect: setWorkspaceSection })        : tab === 'extensions'",
-    "      const page = tab === 'workbuddy'\n        ? h(WorkBuddyPage, { t })\n        : tab === 'workspace'\n        ? h(WorkspacePage, { t, summary, section: workspaceSection, onSelect: setWorkspaceSection })        : tab === 'extensions'",
+    pageSwitchAnchor,
+    "      const page = tab === 'workbuddy'\n        ? h(WorkBuddyPage, { t })\n        : tab === 'guide' ? h(GuidePage, { t, data, go: jumpTo, goStudio })",
     'page switch',
   )
 }

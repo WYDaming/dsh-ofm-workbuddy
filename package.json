@@ -34,7 +34,7 @@
     "install:profile": "node scripts/install-profile.mjs"
   },
   "dependencies": {
-    "@ebony-vinyl/dsh-our-free-model": "3.1.5",
+    "@ebony-vinyl/dsh-our-free-model": "3.2.7",
     "@sixzjd/dsh-workbuddy-connect": "0.3.21"
   },
   "engines": {

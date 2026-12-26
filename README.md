@@ -45,12 +45,12 @@ node scripts/install-profile.mjs desktop
 | 层 | 实现 |
 | --- | --- |
 | Host | `index.js` 调用 `@ebony-vinyl/dsh-our-free-model` 与 `@sixzjd/dsh-workbuddy-connect` 的 `apply`，并为 WorkBuddy 指定 profile 数据目录 |
-| Client | `scripts/build-client.mjs` 读取 OFM 3.1.5 的 `client.js`，注入 `patch/workbuddy-page.js.gz.b64` 中的 WorkBuddy 页面与顶部入口，改写模块 ID 为本包名 |
+| Client | `scripts/build-client.mjs` 读取 OFM 3.2.7 的 `client.js`，注入 `patch/workbuddy-page.js.gz.b64` 中的 WorkBuddy 页面与顶部入口，改写模块 ID 为本包名 |
 | 数据 | OFM：`~/.dsh/our-free-model/`；WorkBuddy：`<profile>/.dsh-workbuddy-connect/` |
 
 ## 更新上游版本
 
-本项目锁定 `@ebony-vinyl/dsh-our-free-model@3.1.5` 和 `@sixzjd/dsh-workbuddy-connect@0.3.21`。升级依赖后需要重新构建 `client.js`：
+本项目锁定 `@ebony-vinyl/dsh-our-free-model@3.2.7` 和 `@sixzjd/dsh-workbuddy-connect@0.3.21`。升级依赖后需要重新构建 `client.js`：
 
 ```bash
 npm install
